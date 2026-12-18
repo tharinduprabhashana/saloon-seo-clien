@@ -1,5 +1,6 @@
 import userRegistrationRequestSchema from "@/dto/userRegistrationRequest"
 import prisma from "@/lib/prisma"
+import bcrypt from "bcryptjs"
 import { Console } from "console"
 import { NextRequest, NextResponse } from "next/server"
 
@@ -50,13 +51,15 @@ if(existingUser != null){
     )
 }
 
+const PasswordHash = await bcrypt.hash(body.Password,12)
+
    await prisma.user.create(
       { 
         data : {
          firstName : body.firstName,
          lastName : body.lastName,
          email : body.email,
-         Password : body.Password
+         Password : PasswordHash
       }
     }
 

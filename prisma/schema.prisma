@@ -20,9 +20,16 @@ enum Role {
 }
 
 enum Permision{
-  CreateStaff
-  DeleteStaff
-  UpdateStaff
+  ALL
+  CREATE_STAFF
+  CREATE_PRODUCT
+  READ_STAFF
+  UPDATE_STAFF
+  DELETE_STAFF
+  CREATE_CUSTOMER
+  READ_CUSTOMER
+  UPDATE_CUSTOMER
+  DELETE_CUSTOMER
 }
 
 enum States{

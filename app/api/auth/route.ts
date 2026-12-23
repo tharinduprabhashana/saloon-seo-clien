@@ -102,6 +102,7 @@ try{
     const response = NextResponse.json(
         {
             message : "You log in successfully",
+            user : userInformation
             
         },
         {
@@ -125,6 +126,10 @@ try{
     return response 
 
 } catch (error) {
+
+    console.log(error)
+
+
     // ඉහත ක්‍රියාවලියේදී නොසිතූ server දෝෂයක් ආවොත් එය terminal එකේ පෙන්වීම
     console.error("Login Error:", error);
     // 500 (Internal Server Error) ප්‍රතිචාරයක් යැවීම
